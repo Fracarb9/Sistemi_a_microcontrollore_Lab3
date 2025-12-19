@@ -68,20 +68,14 @@
 *</pre>
 ******************************************************************************/
 
-/***************************** Include Files *********************************/
+
 
 #include "xstatus.h"
 #include "xtmrctr_l.h"
 #include "xil_printf.h"
 #include "xparameters.h"
 
-/************************** Constant Definitions *****************************/
 
-/*
- * The following constants map to the XPAR parameters created in the
- * xparameters.h file. They are only defined here such that a user can easily
- * change all the needed parameters in one place.
- */
 #ifndef SDT
 #define TMRCTR_BASEADDR		XPAR_TMRCTR_0_BASEADDR
 #else
@@ -90,7 +84,7 @@
 
 #define TIMER_COUNTER_0	 0
 
-/***************** Macros (Inline Functions) Definitions *********************/
+
 volatile int * gpio_rgb_data = (volatile int *) (0x40000008);
 volatile int * gpio_rgb_tri  = (volatile int *) (0x4000000C);
 
@@ -105,7 +99,6 @@ volatile u8 G = 0;
 volatile u8 B = 0;
 volatile int pwm_count = 0;
 
-/************************** Function Prototypes ******************************/
 void myISR(void) __attribute__((interrupt_handler));
 int TmrCtrLowLevelExample(UINTPTR TmrCtrBaseAddress, u8 TimerCounter);
 void pwm(int data);
